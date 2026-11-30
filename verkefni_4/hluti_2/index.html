@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanji gesture animation</title>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+    }
+    </script>
+    <style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: #000;
+        font-family: sans-serif;
+    }
+
+    #webcam {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        transform: scaleX(-1);
+        z-index: 0;
+    }
+
+    canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    #gestureOutput {
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 2;
+        margin: 0;
+        padding: 0.75rem 1rem;
+        color: #fff;
+        background: rgb(0 0 0 / 65%);
+    }
+    </style>
+</head>
+<body>
+    <video id="webcam" autoplay playsinline muted></video>
+    <p id="gestureOutput">Open your hand to play; close your fist to pause.</p>
+    <script type="module" src="scripts.js"></script>
+</body>
+</html>
